@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1180" viewBox="0 0 1000 1180" fill="none">
+  <rect width="1000" height="1180" fill="#e0e5ec"/>
+  <defs>
+    <filter id="raised" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB">
+      <feOffset in="SourceAlpha" dx="14" dy="14" result="offDark"/>
+      <feGaussianBlur in="offDark" stdDeviation="16" result="blurDark"/>
+      <feFlood flood-color="#a3b1c6" flood-opacity="0.95" result="colorDark"/>
+      <feComposite in="colorDark" in2="blurDark" operator="in" result="shadowDark"/>
+      <feOffset in="SourceAlpha" dx="-12" dy="-12" result="offLight"/>
+      <feGaussianBlur in="offLight" stdDeviation="14" result="blurLight"/>
+      <feFlood flood-color="#ffffff" flood-opacity="1" result="colorLight"/>
+      <feComposite in="colorLight" in2="blurLight" operator="in" result="shadowLight"/>
+      <feMerge>
+        <feMergeNode in="shadowDark"/>
+        <feMergeNode in="shadowLight"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <text x="120" y="180" fill="#3d4858" font-family="-apple-system, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="56" font-weight="650">Room</text>
+  <g filter="url(#raised)">
+    <rect x="120" y="250" width="760" height="140" rx="36" fill="#e0e5ec"/>
+  </g>
+  <g filter="url(#raised)">
+    <rect x="120" y="450" width="760" height="140" rx="36" fill="#e0e5ec"/>
+  </g>
+  <g filter="url(#raised)">
+    <rect x="120" y="650" width="760" height="140" rx="36" fill="#e0e5ec"/>
+  </g>
+  <text x="180" y="332" fill="#3d4858" font-family="-apple-system, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="34" font-weight="600">Lights</text>
+  <text x="180" y="532" fill="#3d4858" font-family="-apple-system, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="34" font-weight="600">Focus</text>
+  <text x="180" y="732" fill="#3d4858" font-family="-apple-system, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="34" font-weight="600">Night</text>
+  <rect x="680" y="292" width="140" height="64" rx="32" fill="#d5dce6"/>
+  <g filter="url(#raised)">
+    <circle cx="772" cy="324" r="26" fill="#e0e5ec"/>
+  </g>
+  <rect x="680" y="492" width="140" height="64" rx="32" fill="#d5dce6"/>
+  <g filter="url(#raised)">
+    <circle cx="728" cy="524" r="26" fill="#e0e5ec"/>
+  </g>
+  <rect x="680" y="692" width="140" height="64" rx="32" fill="#d5dce6"/>
+  <g filter="url(#raised)">
+    <circle cx="772" cy="724" r="26" fill="#e0e5ec"/>
+  </g>
+  <text x="120" y="920" fill="#8b97a8" font-family="-apple-system, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="26" font-weight="500">Soft interface</text>
+</svg>

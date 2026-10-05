@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1280" viewBox="0 0 1000 1280" fill="none">
+  <rect width="1000" height="1280" fill="#e0e5ec"/>
+  <defs>
+    <filter id="raised" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB">
+      <feOffset in="SourceAlpha" dx="18" dy="18" result="offDark"/>
+      <feGaussianBlur in="offDark" stdDeviation="20" result="blurDark"/>
+      <feFlood flood-color="#a3b1c6" flood-opacity="0.95" result="colorDark"/>
+      <feComposite in="colorDark" in2="blurDark" operator="in" result="shadowDark"/>
+      <feOffset in="SourceAlpha" dx="-16" dy="-16" result="offLight"/>
+      <feGaussianBlur in="offLight" stdDeviation="18" result="blurLight"/>
+      <feFlood flood-color="#ffffff" flood-opacity="1" result="colorLight"/>
+      <feComposite in="colorLight" in2="blurLight" operator="in" result="shadowLight"/>
+      <feMerge>
+        <feMergeNode in="shadowDark"/>
+        <feMergeNode in="shadowLight"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <linearGradient id="art" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f4d6cf"/>
+      <stop offset="0.48" stop-color="#e7b7c8"/>
+      <stop offset="1" stop-color="#9eb6e0"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#raised)">
+    <rect x="150" y="150" width="700" height="980" rx="64" fill="#e0e5ec"/>
+  </g>
+  <rect x="214" y="230" width="572" height="430" rx="40" fill="#d5dce6"/>
+  <rect x="230" y="246" width="540" height="398" rx="32" fill="url(#art)"/>
+  <circle cx="500" cy="445" r="74" fill="#e0e5ec" fill-opacity="0.55"/>
+  <circle cx="500" cy="445" r="22" fill="#e0e5ec"/>
+  <text x="500" y="742" text-anchor="middle" fill="#3d4858" font-family="-apple-system, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="48" font-weight="650">Afternoon</text>
+  <text x="500" y="792" text-anchor="middle" fill="#8b97a8" font-family="-apple-system, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="26" font-weight="500">Soft UI</text>
+  <rect x="250" y="860" width="500" height="10" rx="5" fill="#cfd6e1"/>
+  <rect x="250" y="860" width="210" height="10" rx="5" fill="#7f93b8"/>
+  <g filter="url(#raised)">
+    <circle cx="360" cy="980" r="36" fill="#e0e5ec"/>
+  </g>
+  <g filter="url(#raised)">
+    <circle cx="640" cy="980" r="36" fill="#e0e5ec"/>
+  </g>
+  <g filter="url(#raised)">
+    <circle cx="500" cy="974" r="52" fill="#e0e5ec"/>
+  </g>
+  <path d="M344 980l22-14v28z" fill="#6d7c90"/>
+  <path d="M674 966l-22 14 22 14z" fill="#6d7c90"/>
+  <path d="M486 952h18v44h-18zm28 0h18v44h-18z" fill="#5d6b80"/>
+</svg>

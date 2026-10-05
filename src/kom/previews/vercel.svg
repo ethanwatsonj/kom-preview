@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" fill="none">
+  <rect width="1440" height="900" fill="#000000"/>
+  <polygon points="96,78 128,132 64,132" fill="#ffffff"/>
+  <text x="152" y="122" fill="#ffffff" font-family="-apple-system, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="40" font-weight="600">Vercel</text>
+  <text x="96" y="230" fill="#888888" font-family="-apple-system, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="22" font-weight="500">Deployments</text>
+  <line x1="96" y1="268" x2="1344" y2="268" stroke="#222222"/>
+  <text x="96" y="340" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="28">docs</text>
+  <text x="980" y="340" fill="#888888" font-family="-apple-system, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="24">Production</text>
+  <circle cx="1188" cy="330" r="7" fill="#0cce6b"/>
+  <text x="1210" y="340" fill="#ededed" font-family="-apple-system, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="24">Ready</text>
+  <line x1="96" y1="388" x2="1344" y2="388" stroke="#222222"/>
+  <text x="96" y="460" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="28">geist</text>
+  <text x="980" y="460" fill="#888888" font-family="-apple-system, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="24">Production</text>
+  <circle cx="1188" cy="450" r="7" fill="#0cce6b"/>
+  <text x="1210" y="460" fill="#ededed" font-family="-apple-system, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="24">Ready</text>
+  <line x1="96" y1="508" x2="1344" y2="508" stroke="#222222"/>
+  <text x="96" y="580" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="28">marketplace</text>
+  <text x="980" y="580" fill="#888888" font-family="-apple-system, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="24">Preview</text>
+  <circle cx="1188" cy="570" r="7" fill="#f5a623"/>
+  <text x="1210" y="580" fill="#ededed" font-family="-apple-system, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="24">Building</text>
+  <line x1="96" y1="628" x2="1344" y2="628" stroke="#222222"/>
+</svg>

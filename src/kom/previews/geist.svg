@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1000" viewBox="0 0 1440 1000" fill="none">
+  <rect width="1440" height="1000" fill="#fafafa"/>
+  <text x="96" y="150" fill="#666666" font-family="-apple-system, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="22" font-weight="600" letter-spacing="3">DESIGN SYSTEM</text>
+  <text x="90" y="340" fill="#000000" font-family="-apple-system, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="168" font-weight="600" letter-spacing="-6">Geist</text>
+  <text x="96" y="410" fill="#666666" font-family="-apple-system, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="28">The visual language of Vercel.</text>
+  <line x1="96" y1="490" x2="1344" y2="490" stroke="#ebebeb"/>
+  <text x="96" y="680" fill="#000000" font-family="-apple-system, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="120" font-weight="400">Ag</text>
+  <text x="420" y="680" fill="#000000" font-family="-apple-system, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="120" font-weight="500">Ag</text>
+  <text x="760" y="680" fill="#000000" font-family="-apple-system, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="120" font-weight="700">Ag</text>
+  <text x="96" y="760" fill="#888888" font-family="-apple-system, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="22">Regular</text>
+  <text x="420" y="760" fill="#888888" font-family="-apple-system, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="22">Medium</text>
+  <text x="760" y="760" fill="#888888" font-family="-apple-system, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="22">Semibold</text>
+  <text x="96" y="900" fill="#111111" font-family="-apple-system, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="36" font-weight="500">Aa Bb Cc 0123</text>
+</svg>
