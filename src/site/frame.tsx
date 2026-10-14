@@ -58,7 +58,7 @@ export function AppWindow({
   const active = communities.find((community) => community.id === activeId) ?? null;
   const webActive = webTabs.some((tab) => tab.active);
   const rail = (
-    <aside className={cn("flex w-[72px] shrink-0 flex-col items-center gap-2 pt-12 pb-3", chrome === "card" && "bg-background")}>
+    <aside className={cn("kom-rail flex w-[72px] shrink-0 flex-col items-center gap-2 pt-12 pb-3", chrome === "card" && "bg-background")}>
       <RailButton label={homeLabel} rail="home" active={!creating && activeId === null} onClick={onHome}>
         <CommunitiesIcon className="size-7" />
       </RailButton>
@@ -114,17 +114,21 @@ export function AppWindow({
       <TrafficLights />
       {rail}
       <div className="flex min-h-0 min-w-0 flex-1 flex-col">
-        <div className="flex shrink-0">
+        <div className="kom-toolbar-slot flex shrink-0">
           {creating ? null : <div className="w-56 shrink-0" />}
-          <BrowserBar
-            view={view}
-            onView={onView}
-            controls={controls}
-            address={address}
-            onBack={onBack}
-            keep={keep}
-            onCommunity={!webActive}
-          />
+          <div className="kom-toolbar-clip min-w-0 flex-1">
+            <div className="kom-toolbar flex min-w-0">
+              <BrowserBar
+                view={view}
+                onView={onView}
+                controls={controls}
+                address={address}
+                onBack={onBack}
+                keep={keep}
+                onCommunity={!webActive}
+              />
+            </div>
+          </div>
         </div>
         <div className="relative mr-2 mb-2 flex min-h-0 min-w-0 flex-1 overflow-hidden rounded-lg">
           <div className={cn("flex min-h-0 min-w-0 flex-1 overflow-hidden rounded-lg border", liquid && "kom-stage")}>
@@ -186,7 +190,7 @@ export function AppWindow({
 
 function TrafficLights() {
   return (
-    <div aria-hidden className="pointer-events-none absolute top-0 left-0 z-20 flex h-12 items-center gap-[9px] pl-3">
+    <div aria-hidden className="kom-traffic pointer-events-none absolute top-0 left-0 z-20 flex h-12 items-center gap-[9px] pl-3">
       <span className="traffic-light">
         <svg viewBox="0 0 28 28" className="size-full" fill="none">
           <path d="M7.6 7.6 20.4 20.4M20.4 7.6 7.6 20.4" stroke="currentColor" strokeWidth="3.15" strokeLinecap="round" />
@@ -295,7 +299,7 @@ function BrowserBar({
         ) : (
           <div className="min-w-2 flex-1" />
         )}
-        <span aria-hidden className="flex size-7 items-center justify-center rounded-full bg-muted text-[10px] font-medium text-foreground">
+        <span aria-hidden className="flex size-7 shrink-0 items-center justify-center rounded-full bg-muted text-[10px] font-medium text-foreground">
           EW
         </span>
       </div>

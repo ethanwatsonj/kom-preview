@@ -60,10 +60,23 @@ export function Page() {
         <img src={landscape} alt="" className="hero-image" />
         <HeroCopy />
       </header>
-      <div className="relative z-10 mx-auto w-full max-w-[1200px] px-4 sm:px-6">
-      <section aria-label="My Spaces">
-        <div className="h-[min(760px,82vh)] min-h-[560px] overflow-hidden rounded-[16px]">
-          <div className="pointer-events-none h-full" aria-hidden>
+      <div className="below-hero relative z-[1] mx-auto w-full max-w-[1200px] px-4 sm:px-6">
+      <section aria-label="Inspiration">
+        <div className="screen-shell h-[min(760px,82vh)] min-h-[560px]">
+          <svg className="screen-stroke" aria-hidden>
+            <rect
+              x="0.5"
+              y="0.5"
+              width="calc(100% - 1px)"
+              height="calc(100% - 1px)"
+              rx="16.5"
+              fill="none"
+              stroke="oklch(0.22 0 0 / 0.5)"
+              strokeWidth="1"
+            />
+          </svg>
+          {/* Light gallery — hidden. Remove `hidden` and the dark frame below to bring it back. */}
+          <div className="pointer-events-none hidden h-full" aria-hidden>
             <InspirationScreen
               label="My Spaces"
               cards={LANDSCAPE_BOARD}
@@ -72,7 +85,15 @@ export function Page() {
               tabs={false}
             />
           </div>
+          <div className="screen-frame pointer-events-none h-full">
+            <div className="screen-stage">
+              <InspirationScreen tone="dark" captions />
+            </div>
+          </div>
         </div>
+        <p className="mx-auto mt-4 max-w-[810px] text-center text-[14px] leading-[1.5] text-neutral-500">
+          Inspired by community-driven products like Partiful, Discord, and Ando, with the browser-utilitarian side coming from startups like Aside, Anara, as well as Are.na and Vercel. Kom is a merging of these two motifs. The hero visual for Kom comes from my use of Hudson River School artwork and the typeface Digitany to signify that a Renaissance is coming.
+        </p>
       </section>
 
       <section id="why" className="site-copy scroll-mt-8 pt-24 pb-16">
@@ -103,33 +124,12 @@ export function Page() {
           </div>
           <div className="mt-10">
             <Prototype />
-            <p className="mx-auto mt-4 max-w-[810px] text-center text-[14px] leading-[1.5] text-neutral-500">
-              <span className="text-neutral-300">Edge cases:</span> handling tabs across spaces, defining what "going back" means, and how tabs get added manually or agentically, whether by confirmation or conviction.
-            </p>
           </div>
         </div>
       </section>
 
       </div>
 
-      <section id="screen" className="scroll-mt-8">
-        <div className="mx-auto w-[min(1440px,calc(100%-48px))] pt-24 pb-24">
-          {/* Light screen — hidden for now. Remove `hidden` to bring it back. */}
-          <div className="screen-frame pointer-events-none mb-16 hidden">
-            <div className="screen-stage">
-              <InspirationScreen captions />
-            </div>
-          </div>
-          <div className="screen-frame pointer-events-none">
-            <div className="screen-stage">
-              <InspirationScreen tone="dark" captions />
-            </div>
-          </div>
-          <p className="mx-auto mt-4 max-w-[810px] text-center text-[14px] leading-[1.5] text-neutral-500">
-            Inspired by community-driven products like Partiful, Discord, and Ando, with the browser-utilitarian side coming from startups like Aside, Anara, as well as Are.na and Vercel. Kom is a merging of these two motifs. The hero visual for Kom comes from my use of Hudson River School artwork and the typeface Digitany to signify that a Renaissance is coming.
-          </p>
-        </div>
-      </section>
       <footer className="footer-mark" aria-label="KOMMUNITY">
         <p aria-hidden>K O M M U N I T Y</p>
       </footer>
