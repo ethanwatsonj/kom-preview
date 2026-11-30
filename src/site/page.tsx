@@ -50,7 +50,7 @@ function HeroCopy() {
         <h1>The agentic browser, oriented in spaces.</h1>
         <a
           className="hero-cta"
-          href="https://github.com/ethanwatsonj/kom-sunspell"
+          href="https://github.com/ethanwatsonj/kom-browser"
           target="_blank"
           rel="noreferrer"
         >
