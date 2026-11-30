@@ -48,6 +48,14 @@ function HeroCopy() {
       <div className="hero-stack">
         <HeroMark />
         <h1>The agentic browser, oriented in spaces.</h1>
+        <a
+          className="hero-cta"
+          href="https://github.com/ethanwatsonj/kom-sunspell"
+          target="_blank"
+          rel="noreferrer"
+        >
+          View on GitHub
+        </a>
       </div>
     </div>
   );
@@ -61,7 +69,7 @@ export function Page() {
         <HeroCopy />
       </header>
       <div className="below-hero relative z-[1] mx-auto w-full max-w-[1200px] px-4 sm:px-6">
-      <section aria-label="Inspiration">
+      <section aria-label="My Communities">
         <div className="screen-shell h-[min(760px,82vh)] min-h-[560px]">
           <svg className="screen-stroke" aria-hidden>
             <rect
@@ -96,7 +104,7 @@ export function Page() {
         </p>
       </section>
 
-      <section id="why" className="site-copy scroll-mt-8 pt-24 pb-16">
+      <section id="why" className="site-copy site-copy-center scroll-mt-8 pt-24 pb-16">
         <h2 className="font-heading text-[32px] tracking-tight text-neutral-100">
           The Internet is dying, and yet it has never felt this full.
         </h2>
@@ -105,7 +113,7 @@ export function Page() {
         </p>
       </section>
 
-      <section id="home" className="site-copy scroll-mt-8 pt-16 pb-24">
+      <section id="home" className="site-copy site-copy-center scroll-mt-8 pt-16 pb-24">
         <h2 className="font-heading text-[32px] tracking-tight text-neutral-100">
           You can’t call chatting with an agent a home.
         </h2>

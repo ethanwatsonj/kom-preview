@@ -49,10 +49,11 @@ type TailorPhase = "pick" | "return" | "revisit" | "like" | "done";
 function searchItems(items: FeedItem[], revealed: number | null): FeedItem[] {
   if (revealed === null) return items;
   const lead = items.find((item) => item.url === OXBOW_URL);
-  if (!lead) return items.slice(0, revealed);
+  if (!lead) return items.slice(0, revealed).reverse();
   const rest = items.filter((item) => item.id !== lead.id);
-  if (revealed >= items.length) return [lead, ...rest];
-  return rest.slice(0, revealed);
+  const shown = rest.slice(0, Math.min(revealed, rest.length)).reverse();
+  if (revealed >= items.length) return [lead, ...shown];
+  return shown;
 }
 
 function withoutPainter(items: FeedItem[]): FeedItem[] {
@@ -90,8 +91,10 @@ export function Prototype() {
 
   useLayoutEffect(() => {
     if (step !== "search") {
-      setRevealed(null);
-      setPacked(true);
+      if (step !== "tailor") {
+        setRevealed(null);
+        setPacked(true);
+      }
       return;
     }
     const total = snapshot().items.length;
@@ -103,18 +106,14 @@ export function Prototype() {
     }
     setRevealed(0);
     setPacked(false);
-    const restTotal = Math.max(0, total - 1);
-    const waves = Math.ceil(restTotal / SEARCH_BATCH) + 1;
+    const waves = Math.ceil(total / SEARCH_BATCH);
     const interval = SEARCH_LOAD_MS / waves;
     let shown = 0;
     let settle = 0;
     const timer = window.setInterval(() => {
-      if (shown < restTotal) {
-        shown = Math.min(restTotal, shown + SEARCH_BATCH);
-        setRevealed(shown);
-        return;
-      }
-      setRevealed(total);
+      shown = Math.min(total, shown + SEARCH_BATCH);
+      setRevealed(shown);
+      if (shown < total) return;
       window.clearInterval(timer);
       settle = window.setTimeout(() => {
         setPacked(true);
@@ -426,6 +425,7 @@ export function Prototype() {
               onManage={() => undefined}
               onCreate={openSetup}
               filling={step === "search" && !packed}
+              rows={step === "search" || step === "tailor"}
               onOpenCommunity={(id) => {
                 setActiveId(id);
                 setScreen("feed");

@@ -30,6 +30,7 @@ export function AppWindow({
   homeLabel = "My Spaces",
   tone = "light",
   showNewTab = true,
+  layout = "desktop",
   children,
 }: {
   communities: Community[];
@@ -52,42 +53,111 @@ export function AppWindow({
   homeLabel?: string;
   tone?: "light" | "dark";
   showNewTab?: boolean;
+  layout?: "desktop" | "phone";
   children: ReactNode;
 }) {
   const liquid = tone === "dark";
   const active = communities.find((community) => community.id === activeId) ?? null;
   const webActive = webTabs.some((tab) => tab.active);
   const rail = (
-    <aside className={cn("kom-rail flex w-[72px] shrink-0 flex-col items-center gap-2 pt-12 pb-3", chrome === "card" && "bg-background")}>
-      <RailButton label={homeLabel} rail="home" active={!creating && activeId === null} onClick={onHome}>
-        <CommunitiesIcon className="size-7" />
-      </RailButton>
-      <Separator className="w-8" />
-      <div className="flex min-h-0 w-full flex-1 flex-col items-center gap-2 overflow-y-auto">
-        {communities.map((community) => (
-          <RailButton
-            key={community.id}
-            label={community.name}
-            active={!creating && community.id === activeId}
-            onClick={() => onOpenCommunity(community.id)}
-          >
-            <CommunityIcon emoji={community.emoji} color={community.color} className="size-7" />
-          </RailButton>
-        ))}
-      </div>
-      <Separator className="w-8" />
-      <div className="flex flex-col items-center gap-2">
-        <RailButton label="New space" active={creating} onClick={onCreate}>
-          <Plus className="size-5" />
+    <aside className={cn("kom-rail flex w-[72px] shrink-0 flex-col", chrome === "card" && "bg-background")}>
+      <div className="kom-rail-body flex min-h-0 w-full flex-1 flex-col items-center gap-2 pt-12 pb-3">
+        <RailButton label={homeLabel} rail="home" active={!creating && activeId === null} onClick={onHome}>
+          <CommunitiesIcon className="size-7" />
         </RailButton>
-        {chrome === "app" ? (
-          <RailButton label="Settings" active={false} onClick={() => undefined}>
-            <Settings className="size-5" />
+        <Separator className="w-8" />
+        <div className="flex min-h-0 w-full flex-1 flex-col items-center gap-2 overflow-y-auto">
+          {communities.map((community) => (
+            <RailButton
+              key={community.id}
+              label={community.name}
+              active={!creating && community.id === activeId}
+              onClick={() => onOpenCommunity(community.id)}
+            >
+              <CommunityIcon emoji={community.emoji} color={community.color} className="size-7" />
+            </RailButton>
+          ))}
+        </div>
+        <Separator className="w-8" />
+        <div className="flex flex-col items-center gap-2">
+          <RailButton label="New space" active={creating} onClick={onCreate}>
+            <Plus className="size-5" />
           </RailButton>
-        ) : null}
+          {chrome === "app" ? (
+            <RailButton label="Settings" active={false} onClick={() => undefined}>
+              <Settings className="size-5" />
+            </RailButton>
+          ) : null}
+        </div>
       </div>
     </aside>
   );
+
+  if (layout === "phone") {
+    return (
+      <div
+        className={cn(
+          "relative flex h-full min-h-0 flex-col overflow-hidden rounded-[16px] text-left text-foreground",
+          liquid ? "dark kom-liquid" : "bg-background",
+        )}
+      >
+        <main data-community-color={wash ?? "neutral"} className="community-page flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
+          {children}
+        </main>
+        <div className="kom-phone-dock flex shrink-0 items-center gap-2 px-3 pt-1 pb-3">
+          <CommunitySwitcher
+            label={creating ? "New space" : (active?.name ?? homeLabel)}
+            active
+            onClick={active ? () => onOpenCommunity(active.id) : onHome}
+          >
+            {creating ? (
+              <Plus className="size-5" />
+            ) : active ? (
+              <CommunityIcon emoji={active.emoji} color={active.color} className="size-5" />
+            ) : (
+              <CommunitiesIcon className="size-5" />
+            )}
+          </CommunitySwitcher>
+          <div className="kom-url-callout min-w-0 flex-1">
+            <Input
+              aria-label="Address"
+              placeholder="Search or enter address"
+              value={address}
+              readOnly
+              tabIndex={-1}
+              className="h-10 w-full rounded-full border-transparent bg-transparent px-3.5 text-sm shadow-none dark:bg-transparent"
+            />
+          </div>
+          <div aria-label="Tabs" className="flex shrink-0 items-center">
+            {webTabs.map((tab, index) => (
+              <button
+                key={tab.id}
+                type="button"
+                data-tab={tab.id}
+                aria-label={tab.title}
+                aria-current={tab.active ? "page" : undefined}
+                onClick={tab.onSelect}
+                style={{ zIndex: index + 1 }}
+                className={cn(
+                  "relative flex size-7 shrink-0 items-center justify-center rounded-full bg-neutral-300 ring-2 ring-[hsl(0_0%_13%)]",
+                  index > 0 && "-ml-2",
+                  tab.active && "bg-neutral-400",
+                )}
+              >
+                {tab.favicon ? (
+                  <img src={tab.favicon} alt="" className="size-4 shrink-0 rounded-[3px] object-contain" />
+                ) : tab.mark === "met" ? (
+                  <MetTabMark />
+                ) : (
+                  <Globe className="size-4 shrink-0" />
+                )}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   if (chrome === "card") {
     return (
@@ -115,7 +185,7 @@ export function AppWindow({
       {rail}
       <div className="flex min-h-0 min-w-0 flex-1 flex-col">
         <div className="kom-toolbar-slot flex shrink-0">
-          {creating ? null : <div className="w-56 shrink-0" />}
+          {creating ? null : <div className="kom-pages-spacer w-56 shrink-0" />}
           <div className="kom-toolbar-clip min-w-0 flex-1">
             <div className="kom-toolbar flex min-w-0">
               <BrowserBar
@@ -133,51 +203,53 @@ export function AppWindow({
         <div className="relative mr-2 mb-2 flex min-h-0 min-w-0 flex-1 overflow-hidden rounded-lg">
           <div className={cn("flex min-h-0 min-w-0 flex-1 overflow-hidden rounded-lg border", liquid && "kom-stage")}>
             {creating ? null : (
-              <aside className={cn("flex w-56 shrink-0 flex-col border-r", liquid ? "border-white/10 bg-transparent" : "bg-background")}>
-                <div className="flex flex-col gap-0.5 px-2 pt-2 pb-1">
-                  <PageTab
-                    tab="community"
-                    label={active?.name ?? homeLabel}
-                    active={!webActive}
-                    busy={searching}
-                    onSelect={onSelectPage}
-                    icon={
-                      searching ? (
-                        <GlobeSpin className="size-4" />
-                      ) : active ? (
-                        <CommunityIcon emoji={active.emoji} color={active.color} className="size-4" />
-                      ) : (
-                        <CommunitiesIcon className="size-4" />
-                      )
-                    }
-                  />
-                  {webTabs.map((tab) => (
+              <aside className={cn("kom-pages flex w-56 shrink-0 flex-col border-r", liquid ? "border-white/10 bg-transparent" : "bg-background")}>
+                <div className="kom-pages-body flex min-h-0 w-full flex-1 flex-col">
+                  <div className="flex flex-col gap-0.5 px-2 pt-2 pb-1">
                     <PageTab
-                      key={tab.id}
-                      tab={tab.id}
-                      label={tab.title}
-                      active={tab.active}
-                      onSelect={tab.onSelect}
+                      tab="community"
+                      label={active?.name ?? homeLabel}
+                      active={!webActive}
+                      busy={searching}
+                      onSelect={onSelectPage}
                       icon={
-                        tab.favicon ? (
-                          <img src={tab.favicon} alt="" className="size-4 shrink-0 object-contain" />
-                        ) : tab.mark === "met" ? (
-                          <MetTabMark />
+                        searching ? (
+                          <GlobeSpin className="size-4" />
+                        ) : active ? (
+                          <CommunityIcon emoji={active.emoji} color={active.color} className="size-4" />
                         ) : (
-                          <Globe className="size-4 shrink-0" />
+                          <CommunitiesIcon className="size-4" />
                         )
                       }
                     />
-                  ))}
-                </div>
-                {showNewTab ? (
-                  <div className="flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto px-2 pb-2">
-                    <Button variant="ghost" className="w-full justify-start rounded-xs font-normal text-muted-foreground">
-                      <Plus data-icon="inline-start" />
-                      New Tab
-                    </Button>
+                    {webTabs.map((tab) => (
+                      <PageTab
+                        key={tab.id}
+                        tab={tab.id}
+                        label={tab.title}
+                        active={tab.active}
+                        onSelect={tab.onSelect}
+                        icon={
+                          tab.favicon ? (
+                            <img src={tab.favicon} alt="" className="size-4 shrink-0 object-contain" />
+                          ) : tab.mark === "met" ? (
+                            <MetTabMark />
+                          ) : (
+                            <Globe className="size-4 shrink-0" />
+                          )
+                        }
+                      />
+                    ))}
                   </div>
-                ) : null}
+                  {showNewTab ? (
+                    <div className="flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto px-2 pb-2">
+                      <Button variant="ghost" className="w-full justify-start rounded-xs font-normal text-muted-foreground">
+                        <Plus data-icon="inline-start" />
+                        New Tab
+                      </Button>
+                    </div>
+                  ) : null}
+                </div>
               </aside>
             )}
             <main className="community-page flex min-h-0 min-w-0 flex-1 flex-col">{children}</main>
@@ -345,6 +417,33 @@ function MetTabMark() {
     <span aria-hidden className="flex size-4 shrink-0 items-center justify-center rounded-[3px] bg-[#e4002b] font-serif text-[10px] leading-none font-bold text-white">
       M
     </span>
+  );
+}
+
+function CommunitySwitcher({
+  label,
+  active,
+  onClick,
+  children,
+}: {
+  label: string;
+  active: boolean;
+  onClick: () => void;
+  children: ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      aria-label={`Switch space, ${label}`}
+      aria-current={active ? "page" : undefined}
+      onClick={onClick}
+      className={cn(
+        "flex size-9 shrink-0 items-center justify-center rounded-full border-0 bg-transparent text-foreground",
+        active && "bg-neutral-400",
+      )}
+    >
+      {children}
+    </button>
   );
 }
 

@@ -10,7 +10,7 @@ import {
   type PagePreview,
 } from "@malo/core";
 import { Globe, Heart, HeartSolid, Xmark } from "iconoir-react";
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type FocusEvent, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type FocusEvent, type ReactNode } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -56,6 +56,7 @@ export function GalleryView({
   onLoaded,
   addRequest = null,
   filling = false,
+  rows = false,
 }: {
   communityId: string | null;
   communities: Community[];
@@ -72,6 +73,7 @@ export function GalleryView({
   onLoaded?: () => void;
   addRequest?: { id: number; communityId: string; kind: BlockKind; view: "page" | "gallery" } | null;
   filling?: boolean;
+  rows?: boolean;
 }) {
   const [pages, setPages] = useState<LoadedPage[] | null>(null);
   const [draft, setDraft] = useState<BlockKind | null>(null);
@@ -193,7 +195,8 @@ export function GalleryView({
 
   const frameRef = useRef<HTMLDivElement>(null);
   const columns = useGalleryColumns(frameRef);
-  const shownTiles = view ? arrivalOrder(view.tiles, filling) : [];
+  const shownTiles = view ? view.tiles : [];
+  const flow = filling || rows;
   const pack = Boolean(view && !filling);
   const ghostCount = filling || pack ? 0 : Math.max(0, columns - shownTiles.length - (dropPreview ? 1 : 0));
   useTileMotion(frameRef, shownTiles.map((tile) => tile.id).join("\n"), columns, filling);
@@ -258,7 +261,11 @@ export function GalleryView({
             {ghosts}
           </div>
         ) : (
-          <section className="gallery-board" aria-label="Gallery">
+          <section
+            className={cn("gallery-board", flow && "gallery-board-flow")}
+            style={flow ? ({ "--gallery-columns": columns } as CSSProperties) : undefined}
+            aria-label="Gallery"
+          >
             {dropPreview ? <DropTile preview={dropPreview} /> : null}
             {cards}
             {ghosts}
@@ -267,11 +274,6 @@ export function GalleryView({
       </div>
     </div>
   );
-}
-
-function arrivalOrder<T>(tiles: T[], filling: boolean): T[] {
-  if (!filling || tiles.length < 2) return tiles;
-  return [tiles[0]!, ...tiles.slice(1).reverse()];
 }
 
 function useGalleryColumns(ref: { current: HTMLElement | null }) {

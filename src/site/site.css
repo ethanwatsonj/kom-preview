@@ -15,6 +15,11 @@ html {
   text-align: left;
 }
 
+.site-copy-center {
+  margin-inline: auto;
+  text-align: center;
+}
+
 .hero {
   position: relative;
   display: flow-root;
@@ -101,6 +106,34 @@ html {
   -webkit-text-fill-color: #fff;
   text-align: center;
   filter: drop-shadow(0 2px 6px rgb(0 0 0 / 16%));
+}
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  margin-top: 4px;
+  padding: 12px 16px;
+  border-radius: 4px;
+  background: #2b2b2b;
+  color: #fafafa;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 20px;
+  text-decoration: none;
+  transition: background-color 160ms ease;
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 28%));
+}
+
+.hero-cta:hover {
+  background: #3a3a3a;
+}
+
+.hero-cta:focus-visible {
+  outline: 2px solid #fafafa;
+  outline-offset: 3px;
 }
 
 /* Narrow viewports shrink the landscape, so the painting covers a taller hero and the heading sits closer to its edges. */
@@ -243,7 +276,14 @@ html {
   width: 100%;
   overflow: hidden;
   border-radius: 16px;
-  container-type: inline-size;
+  container-type: size;
+}
+
+/* Phone composition fills the same frame once it is too narrow for the desktop chrome. */
+.screen-frame.screen-phone .screen-stage {
+  --screen-fit: calc(100cqw / 390px);
+  width: 390px;
+  height: calc(100cqh / (100cqw / 390px));
 }
 
 .screen-stage {
@@ -257,7 +297,7 @@ html {
   transform: scale(var(--screen-fit));
 }
 
-/* The gallery scales with the frame. The top bar stays at its 1440 size. */
+/* The gallery scales with the frame. The chrome stays at its 1440 size. */
 .screen-stage .kom-toolbar-slot {
   height: calc(3rem / var(--screen-fit));
 }
@@ -277,7 +317,27 @@ html {
 
 .screen-stage .kom-rail {
   width: calc(4.5rem / var(--screen-fit));
-  padding-top: calc(3rem / var(--screen-fit));
+}
+
+.screen-stage .kom-pages,
+.screen-stage .kom-pages-spacer {
+  width: calc(14rem / var(--screen-fit));
+}
+
+.screen-stage .kom-rail-body,
+.screen-stage .kom-pages-body {
+  flex: none;
+  height: calc(100% * var(--screen-fit));
+  transform: scale(calc(1 / var(--screen-fit)));
+  transform-origin: top left;
+}
+
+.screen-stage .kom-rail-body {
+  width: 4.5rem;
+}
+
+.screen-stage .kom-pages-body {
+  width: 14rem;
 }
 
 .inspiration-screen {
@@ -287,6 +347,28 @@ html {
 
 .kom-liquid .community-page .gallery-board img {
   background-color: hsl(0 0% 13%);
+}
+
+.kom-url-callout {
+  position: relative;
+  border-radius: 999px;
+  background: hsl(0 0% 100% / 0.1);
+  box-shadow:
+    inset 0 0.5px 0 hsl(0 0% 100% / 0.28),
+    inset 0 0 0 1px hsl(0 0% 100% / 0.14);
+}
+
+.kom-url-callout::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 18px;
+  width: 10px;
+  height: 10px;
+  rotate: 45deg;
+  border-right: 1px solid hsl(0 0% 100% / 0.14);
+  border-bottom: 1px solid hsl(0 0% 100% / 0.14);
+  background: hsl(0 0% 18%);
 }
 
 .kom-liquid .traffic-light {

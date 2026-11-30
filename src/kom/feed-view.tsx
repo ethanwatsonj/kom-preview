@@ -36,6 +36,7 @@ export function FeedView({
   onPageLoaded,
   onPreviewName,
   filling = false,
+  rows = false,
   homeTitle = "My Spaces",
 }: {
   community: Community | null;
@@ -58,6 +59,7 @@ export function FeedView({
   onPageLoaded?: () => void;
   onPreviewName?: (preview: { name: string; emoji: string; color: CommunityColor }) => void;
   filling?: boolean;
+  rows?: boolean;
   homeTitle?: string;
 }) {
   const [refreshing, setRefreshing] = useState(false);
@@ -143,6 +145,7 @@ export function FeedView({
                 epoch={pageEpoch}
                 onLoaded={onPageLoaded}
                 filling={filling}
+                rows={rows}
               />
             )}
           </div>

@@ -26,7 +26,7 @@ import metIcon from "./favicons/met.png";
 import aitherLightIcon from "./favicons/aither-light.svg";
 import aitherDarkIcon from "./favicons/aither-dark.svg";
 
-const INSPIRATION = "Inspiration";
+const INSPIRATION = "My Communities";
 
 const OPEN_TABS = [
   { id: "sunspell", title: "Sunspell", favicon: sunspellIcon },
@@ -208,9 +208,29 @@ export function InspirationScreen({
   tabs?: boolean;
   captions?: boolean;
 }) {
+  const rootRef = useRef<HTMLDivElement>(null);
+  const [phone, setPhone] = useState(false);
   const aitherIcon = tone === "dark" ? aitherDarkIcon : aitherLightIcon;
+
+  useLayoutEffect(() => {
+    const frame = rootRef.current?.closest(".screen-frame");
+    if (!(frame instanceof HTMLElement)) return;
+    const apply = () => {
+      const narrow = frame.clientWidth < 720;
+      frame.classList.toggle("screen-phone", narrow);
+      setPhone(narrow);
+    };
+    apply();
+    const observer = new ResizeObserver(apply);
+    observer.observe(frame);
+    return () => {
+      observer.disconnect();
+      frame.classList.remove("screen-phone");
+    };
+  }, []);
+
   return (
-    <div className="inspiration-screen">
+    <div ref={rootRef} className="inspiration-screen">
       <AppWindow
         communities={communities}
         activeId={null}
@@ -221,6 +241,7 @@ export function InspirationScreen({
         homeLabel={label}
         tone={tone}
         showNewTab={tabs}
+        layout={phone ? "phone" : "desktop"}
         webTabs={
           tabs
             ? OPEN_TABS.map((tab) => ({
@@ -236,13 +257,13 @@ export function InspirationScreen({
         onOpenCommunity={() => undefined}
         onCreate={() => undefined}
       >
-        <div className="flex min-h-0 flex-1 flex-col overflow-hidden p-6">
+        <div className={phone ? "flex min-h-0 flex-1 flex-col overflow-hidden px-4 pt-5 pb-3" : "flex min-h-0 flex-1 flex-col overflow-hidden p-6"}>
           <div className="flex min-w-0 items-center gap-2 pb-2">
             <CommunitiesMark className="size-14 rounded-2xl" iconClassName="size-8" />
             <h1 className="min-w-0 font-heading text-2xl tracking-tight">{label}</h1>
           </div>
           <div className="min-h-0 flex-1 overflow-hidden">
-            <InspirationBoard label={label} columns={columns}>
+            <InspirationBoard label={label} columns={phone ? 2 : columns}>
               {cards.map((card) => (
                 <BoardTile key={card.src} card={card} caption={captions} />
               ))}
@@ -259,7 +280,10 @@ function InspirationBoard({ children, label, columns: fixedColumns }: { children
   const [columns, setColumns] = useState(fixedColumns ?? 3);
 
   useLayoutEffect(() => {
-    if (fixedColumns) return;
+    if (fixedColumns) {
+      setColumns(fixedColumns);
+      return;
+    }
     const screen = ref.current?.closest(".inspiration-screen");
     if (!screen) return;
     const apply = () => setColumns(screen.clientWidth > 1440 ? 5 : 3);
