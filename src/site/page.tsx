@@ -47,7 +47,7 @@ function HeroCopy() {
     <div className="hero-copy">
       <div className="hero-stack">
         <HeroMark />
-        <h1>The agentic browser, oriented in spaces.</h1>
+        <h1>The community-based, agentic browser.</h1>
         <a
           className="hero-cta"
           href="https://github.com/ethanwatsonj/kom-browser"
