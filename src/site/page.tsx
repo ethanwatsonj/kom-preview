@@ -68,7 +68,7 @@ export function Page() {
         <img src={landscape} alt="" className="hero-image" />
         <HeroCopy />
       </header>
-      <div className="below-hero relative z-[1] mx-auto w-full max-w-[1200px] px-4 sm:px-6">
+      <div className="below-hero relative z-[1] mx-auto w-full max-w-[1200px] pb-24">
       <section aria-label="My Communities">
         <div className="screen-shell h-[min(760px,82vh)] min-h-[560px]">
           <svg className="screen-stroke" aria-hidden>
@@ -115,15 +115,15 @@ export function Page() {
 
       <section id="home" className="site-copy site-copy-center scroll-mt-8 pt-16 pb-24">
         <h2 className="font-heading text-[32px] tracking-tight text-neutral-100">
-          You can’t call chatting with an agent a home.
+          Browsing can, and should be, a beautiful experience.
         </h2>
         <p className="mt-3 text-pretty text-[1.125rem] leading-[1.6] text-neutral-500">
-          I always find myself using agents, but they simply don’t keep the right amount of context and landmark. Browsing can, and should be, a beautiful experience: shopping for the clothes you like, or keeping in touch with your friend’s writing, speaking, and creating across the internet.
+          Shopping for the clothes you like, or keeping tabs on inspirational individuals writing, speaking, and creating across the internet.
         </p>
       </section>
 
       <section id="prototype" className="scroll-mt-8">
-        <div className="py-24">
+        <div>
           <div className="site-copy">
           <h2 className="font-heading text-[32px] tracking-tight text-neutral-100">Introducing Kom</h2>
           <p className="mt-3 text-pretty text-[1.125rem] leading-[1.6] text-neutral-500">
