@@ -123,7 +123,7 @@ export function malo() {
     },
     async refresh(id: string) {
       const community = communities.find((entry) => entry.id === id);
-      if (!community) return { itemsFound: 0, costUsd: 0, errors: ["That space is missing."], stopped: false };
+      if (!community) return { itemsFound: 0, costUsd: 0, errors: ["That community is missing."], stopped: false };
       const next = feedForCommunity(community, liked);
       items = [...items.filter((item) => item.communityId !== id), ...next];
       emit();

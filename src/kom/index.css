@@ -479,7 +479,7 @@ body {
 }
 
 .gallery-board {
-  columns: 2;
+  columns: 1;
   column-gap: 0.75rem;
   padding-top: 0.75rem;
 }
@@ -492,11 +492,16 @@ body {
   vertical-align: top;
 }
 
+/* Link rows stay full-bleed; photos/notes keep packing into columns. */
+.gallery-board > .gallery-row {
+  column-span: all;
+}
+
 /* While results are still arriving, lay them out in rows so older cards can slide downward. */
 .gallery-board.gallery-board-flow {
   display: grid;
   column-count: auto;
-  grid-template-columns: repeat(var(--gallery-columns, 2), minmax(0, 1fr));
+  grid-template-columns: repeat(var(--gallery-columns, 1), minmax(0, 1fr));
   column-gap: 0.75rem;
   row-gap: 1.25rem;
 }
@@ -508,27 +513,31 @@ body {
   break-inside: auto;
 }
 
+.gallery-board.gallery-board-flow > .gallery-row {
+  grid-column: 1 / -1;
+}
+
 /* Community pages stay light, so transparent images keep a white well. */
 .community-page .gallery-board img {
   background-color: #fff;
 }
 
-@container gallery (min-width: 44rem) {
+@container gallery (min-width: 1000px) {
   .gallery-board {
-    columns: 3;
+    columns: 2;
   }
 }
 
 /* Pane width at a 1440px window is about 71rem, after the rail and tab list. */
 @container gallery (min-width: 75rem) {
   .gallery-board {
-    columns: 4;
+    columns: 3;
   }
 }
 
 @container gallery (min-width: 96rem) {
   .gallery-board {
-    columns: 5;
+    columns: 4;
   }
 }
 

@@ -37,7 +37,7 @@ export function FeedView({
   onPreviewName,
   filling = false,
   rows = false,
-  homeTitle = "My Spaces",
+  homeTitle = "My Communities",
 }: {
   community: Community | null;
   communities: Community[];
@@ -121,7 +121,7 @@ export function FeedView({
             ) : showPreview ? (
               <Button className="bg-neutral-700 text-background hover:bg-neutral-800" onClick={onCreate}>
                 <Plus data-icon="inline-start" />
-                New space
+                New community
               </Button>
             ) : null}
           </div>
@@ -243,7 +243,7 @@ export function CommunitiesEmptyPage({ onCreate }: { onCreate: () => void }) {
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-6 py-10">
       <div className="flex min-w-0 items-center gap-2">
         <CommunitiesMark className="size-14 rounded-2xl" iconClassName="size-8" />
-        <h1 className="min-w-0 font-heading text-2xl tracking-tight">My Spaces</h1>
+        <h1 className="min-w-0 font-heading text-2xl tracking-tight">My Communities</h1>
       </div>
       <HomeEmpty onCreate={onCreate} />
     </div>
@@ -254,13 +254,13 @@ function HomeEmpty({ onCreate }: { onCreate: () => void }) {
   return (
     <Empty className="border">
       <EmptyHeader>
-        <EmptyTitle>No spaces yet</EmptyTitle>
-        <EmptyDescription>Name a space and say what it should look for.</EmptyDescription>
+        <EmptyTitle>No communities yet</EmptyTitle>
+        <EmptyDescription>Name a community and say what it should look for.</EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
         <Button className="bg-neutral-700 text-background hover:bg-neutral-800" onClick={onCreate}>
           <Plus data-icon="inline-start" />
-          New space
+          New community
         </Button>
       </EmptyContent>
     </Empty>

@@ -1,12 +1,12 @@
 import type { Community, CommunityColor } from "@malo/core";
 import type { CommunityView } from "@/types";
-import { Globe, Heart, HeartSolid, List, NavArrowLeft, NavArrowRight, Plus, Refresh, Settings, ViewGrid } from "iconoir-react";
+import { ChatBubbleEmpty, Globe, Heart, HeartSolid, NavArrowLeft, NavArrowRight, Plus, Refresh, Settings } from "iconoir-react";
 import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { CaptureIcon, CommunitiesIcon, CommunityIcon, GlobeSpin } from "@/icons";
+import { CaptureIcon, CommunitiesIcon, CommunityIcon } from "@/icons";
 import { cn } from "@/lib/utils";
 
 export function AppWindow({
@@ -14,7 +14,7 @@ export function AppWindow({
   activeId,
   wash,
   chrome = "card",
-  view = "gallery",
+  view: _view = "gallery",
   controls = true,
   searching = false,
   address = "",
@@ -22,12 +22,12 @@ export function AppWindow({
   keep,
   webTabs = [],
   onSelectPage,
-  onView,
+  onView: _onView,
   onHome,
   onOpenCommunity,
   onCreate,
   creating = false,
-  homeLabel = "My Spaces",
+  homeLabel = "My Communities",
   tone = "light",
   showNewTab = true,
   layout = "desktop",
@@ -62,7 +62,7 @@ export function AppWindow({
   const rail = (
     <aside className={cn("kom-rail flex w-[72px] shrink-0 flex-col", chrome === "card" && "bg-background")}>
       <div className="kom-rail-body flex min-h-0 w-full flex-1 flex-col items-center gap-2 pt-12 pb-3">
-        <RailButton label={homeLabel} rail="home" active={!creating && activeId === null} onClick={onHome}>
+        <RailButton label="My Communities" rail="home" active={!creating && activeId === null} onClick={onHome}>
           <CommunitiesIcon className="size-7" />
         </RailButton>
         <Separator className="w-8" />
@@ -80,7 +80,7 @@ export function AppWindow({
         </div>
         <Separator className="w-8" />
         <div className="flex flex-col items-center gap-2">
-          <RailButton label="New space" active={creating} onClick={onCreate}>
+          <RailButton label="New community" active={creating} onClick={onCreate}>
             <Plus className="size-5" />
           </RailButton>
           {chrome === "app" ? (
@@ -106,7 +106,7 @@ export function AppWindow({
         </main>
         <div className="kom-phone-dock flex shrink-0 items-center gap-2 px-3 pt-1 pb-3">
           <CommunitySwitcher
-            label={creating ? "New space" : (active?.name ?? homeLabel)}
+            label={creating ? "New community" : (active?.name ?? homeLabel)}
             active
             onClick={active ? () => onOpenCommunity(active.id) : onHome}
           >
@@ -189,8 +189,6 @@ export function AppWindow({
           <div className="kom-toolbar-clip min-w-0 flex-1">
             <div className="kom-toolbar flex min-w-0">
               <BrowserBar
-                view={view}
-                onView={onView}
                 controls={controls}
                 address={address}
                 onBack={onBack}
@@ -205,23 +203,22 @@ export function AppWindow({
             {creating ? null : (
               <aside className={cn("kom-pages flex w-56 shrink-0 flex-col border-r", liquid ? "border-white/10 bg-transparent" : "bg-background")}>
                 <div className="kom-pages-body flex min-h-0 w-full flex-1 flex-col">
-                  <div className="flex flex-col gap-0.5 px-2 pt-2 pb-1">
-                    <PageTab
-                      tab="community"
-                      label={active?.name ?? homeLabel}
-                      active={!webActive}
-                      busy={searching}
-                      onSelect={onSelectPage}
-                      icon={
-                        searching ? (
-                          <GlobeSpin className="size-4" />
-                        ) : active ? (
-                          <CommunityIcon emoji={active.emoji} color={active.color} className="size-4" />
-                        ) : (
-                          <CommunitiesIcon className="size-4" />
-                        )
-                      }
-                    />
+                  <div className="min-w-0 px-2 pt-2 pb-1">
+                    <button
+                      type="button"
+                      data-tab="community"
+                      aria-current={!webActive ? "page" : undefined}
+                      aria-busy={searching || undefined}
+                      onClick={onSelectPage}
+                      className={cn(
+                        "block w-full min-w-0 truncate rounded-xs px-2 py-1.5 text-left text-sm",
+                        !webActive ? "bg-neutral-400 font-medium text-foreground" : "text-muted-foreground hover:bg-neutral-300",
+                      )}
+                    >
+                      {active?.name ?? homeLabel}
+                    </button>
+                  </div>
+                  <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-0.5 overflow-x-hidden overflow-y-auto px-2 pb-2">
                     {webTabs.map((tab) => (
                       <PageTab
                         key={tab.id}
@@ -231,24 +228,22 @@ export function AppWindow({
                         onSelect={tab.onSelect}
                         icon={
                           tab.favicon ? (
-                            <img src={tab.favicon} alt="" className="size-4 shrink-0 object-contain" />
+                            <img src={tab.favicon} alt="" className="size-3.5 shrink-0 rounded-sm object-contain" />
                           ) : tab.mark === "met" ? (
                             <MetTabMark />
                           ) : (
-                            <Globe className="size-4 shrink-0" />
+                            <Globe className="size-3.5 shrink-0" />
                           )
                         }
                       />
                     ))}
-                  </div>
-                  {showNewTab ? (
-                    <div className="flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto px-2 pb-2">
+                    {showNewTab ? (
                       <Button variant="ghost" className="w-full justify-start rounded-xs font-normal text-muted-foreground">
                         <Plus data-icon="inline-start" />
                         New Tab
                       </Button>
-                    </div>
-                  ) : null}
+                    ) : null}
+                  </div>
                 </div>
               </aside>
             )}
@@ -283,90 +278,76 @@ function TrafficLights() {
 }
 
 function BrowserBar({
-  view,
-  onView,
   controls,
   address = "",
   onBack,
   keep,
   onCommunity,
 }: {
-  view: CommunityView;
-  onView?: (view: CommunityView) => void;
   controls: boolean;
   address?: string;
   onBack?: () => void;
   keep?: { liked: boolean; onLike: () => void } | null;
   onCommunity: boolean;
 }) {
-  const options = [
-    { value: "gallery" as const, label: "Gallery", icon: ViewGrid },
-    { value: "page" as const, label: "List", icon: List },
-  ];
   return (
     <div className="flex min-w-0 flex-1 flex-col">
       <div className="flex h-12 items-center gap-1.5 px-3">
         {controls ? (
           <>
-        <Button variant="ghost" size="icon-sm" aria-label="Back" disabled={!onBack} onClick={onBack}>
-          <NavArrowLeft />
-        </Button>
-        <Button variant="ghost" size="icon-sm" aria-label="Forward" disabled>
-          <NavArrowRight />
-        </Button>
-        <Button variant="ghost" size="icon-sm" aria-label="Reload" disabled>
-          <Refresh />
-        </Button>
-        <div className="w-[640px] min-w-0 max-w-full shrink">
-          <Input
-            aria-label="Address"
-            placeholder="Search or enter address"
-            value={address}
-            readOnly
-            tabIndex={-1}
-            className="h-7 rounded-full border-foreground/10 bg-muted px-3 text-sm shadow-none"
-          />
-        </div>
-        <div className="min-w-2 flex-1" />
-        {onCommunity ? (
-          <div role="group" aria-label="Space view" className="flex h-7 shrink-0 items-center rounded-[4px] bg-neutral-400 p-0.5">
-            {options.map((option) => {
-              const selected = view === option.value;
-              return (
-                <button
-                  key={option.value}
-                  type="button"
-                  aria-label={option.label}
-                  aria-pressed={selected}
-                  className={cn(
-                    "flex size-6 items-center justify-center rounded-[2px] text-muted-foreground",
-                    selected ? "bg-card text-foreground shadow-sm" : "hover:text-foreground",
-                  )}
-                  onClick={() => onView?.(option.value)}
-                >
-                  <option.icon className="size-3.5" />
-                </button>
-              );
-            })}
-          </div>
-        ) : (
-          <Tooltip>
-            <TooltipTrigger asChild>
-              {keep ? (
-                <Button variant="ghost" size="icon-sm" aria-label="More like this" aria-pressed={keep.liked} disabled={keep.liked} onClick={keep.onLike}>
-                  {keep.liked ? <HeartSolid className="text-rose-600" /> : <Heart />}
+            <Button variant="ghost" size="icon-sm" aria-label="Back" disabled={!onBack} onClick={onBack}>
+              <NavArrowLeft />
+            </Button>
+            <Button variant="ghost" size="icon-sm" aria-label="Forward" disabled>
+              <NavArrowRight />
+            </Button>
+            <Button variant="ghost" size="icon-sm" aria-label="Reload" disabled>
+              <Refresh />
+            </Button>
+            <div className="w-[640px] min-w-0 max-w-full shrink">
+              <Input
+                aria-label="Address"
+                placeholder="Search or enter address"
+                value={address}
+                readOnly
+                tabIndex={-1}
+                className="h-7 rounded-full border-foreground/10 bg-muted px-3 text-sm shadow-none"
+              />
+            </div>
+            <div className="min-w-2 flex-1" />
+            {onCommunity ? null : keep ? (
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button variant="ghost" size="icon-sm" aria-label="More like this" aria-pressed={keep.liked} disabled={keep.liked} onClick={keep.onLike}>
+                    {keep.liked ? <HeartSolid className="text-rose-600" /> : <Heart />}
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent side="left" sideOffset={6}>
+                  More like this
+                </TooltipContent>
+              </Tooltip>
+            ) : (
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button variant="ghost" size="icon-sm" aria-label="Add as block" disabled>
+                    <CaptureIcon className="size-3.5" />
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent side="left" sideOffset={6}>
+                  Add as block
+                </TooltipContent>
+              </Tooltip>
+            )}
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Button variant="ghost" size="icon-sm" aria-label="Open chat">
+                  <ChatBubbleEmpty className="size-3.5" />
                 </Button>
-              ) : (
-                <Button variant="ghost" size="icon-sm" aria-label="Add as block" disabled>
-                  <CaptureIcon className="size-3.5" />
-                </Button>
-              )}
-            </TooltipTrigger>
-            <TooltipContent side="left" sideOffset={6}>
-              {keep ? "More like this" : "Add as block"}
-            </TooltipContent>
-          </Tooltip>
-        )}
+              </TooltipTrigger>
+              <TooltipContent side="left" sideOffset={6}>
+                Open chat
+              </TooltipContent>
+            </Tooltip>
           </>
         ) : (
           <div className="min-w-2 flex-1" />
@@ -383,14 +364,12 @@ function PageTab({
   tab,
   label,
   active,
-  busy = false,
   icon,
   onSelect,
 }: {
   tab: string;
   label: string;
   active: boolean;
-  busy?: boolean;
   icon: ReactNode;
   onSelect?: () => void;
 }) {
@@ -399,11 +378,10 @@ function PageTab({
       type="button"
       data-tab={tab}
       aria-current={active ? "page" : undefined}
-      aria-busy={busy || undefined}
       onClick={onSelect}
       className={cn(
-        "flex w-full min-w-0 items-center gap-1.5 rounded-xs px-2 py-1.5 text-left text-sm font-medium",
-        active ? "bg-neutral-400 text-foreground" : "text-muted-foreground hover:bg-neutral-300 hover:text-foreground",
+        "group flex w-full min-w-0 items-center gap-1.5 rounded-xs px-2 py-1.5 text-left text-sm",
+        active ? "bg-neutral-400 font-medium text-foreground" : "text-muted-foreground hover:bg-neutral-300",
       )}
     >
       {icon}
@@ -434,7 +412,7 @@ function CommunitySwitcher({
   return (
     <button
       type="button"
-      aria-label={`Switch space, ${label}`}
+      aria-label={`Switch community, ${label}`}
       aria-current={active ? "page" : undefined}
       onClick={onClick}
       className={cn(

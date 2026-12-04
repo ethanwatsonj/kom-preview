@@ -1,7 +1,6 @@
 import type { CommunityColor } from "@malo/core";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
-import { landscapeWorks } from "./data";
 import { CommunityMark } from "./icons";
 
 type PreviewImage = { src: string; title: string; detail?: string };
@@ -17,16 +16,6 @@ const DWELL_MS = 5600;
 const FADE_MS = 240;
 
 const PREVIEWS: PreviewCommunity[] = [
-  {
-    name: "Forgotten Landscape Artworks",
-    emoji: "🎨",
-    color: "pool",
-    images: landscapeWorks.map((work) => ({
-      title: work.title,
-      detail: work.summary,
-      src: work.image,
-    })),
-  },
   {
     name: "Product Hunt",
     emoji: "🔥",
@@ -55,6 +44,53 @@ const PREVIEWS: PreviewCommunity[] = [
       {
         title: "Notion",
         src: "https://images.ctfassets.net/spoqsaf9291f/2XOwZG5qSO7T8y8num2KEC/b168f64f6421d00e96edeb655daa4153/NotionAI-AcmeMobile-1600x1600.jpg",
+      },
+    ],
+  },
+  {
+    name: "Hudson River School",
+    emoji: "🎨",
+    color: "pool",
+    images: [
+      {
+        title: "The Oxbow",
+        detail: "Thomas Cole",
+        src: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Cole_Thomas_The_Oxbow_%28The_Connecticut_River_near_Northampton_1836%29.jpg/1920px-Cole_Thomas_The_Oxbow_%28The_Connecticut_River_near_Northampton_1836%29.jpg",
+      },
+      {
+        title: "The Titan's Goblet",
+        detail: "Thomas Cole",
+        src: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Thomas_Cole_-_The_Titan%27s_Goblet.jpg/1920px-Thomas_Cole_-_The_Titan%27s_Goblet.jpg",
+      },
+      {
+        title: "The Consummation",
+        detail: "Thomas Cole",
+        src: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Cole_Thomas_The_Consummation_The_Course_of_the_Empire_1836.jpg/1920px-Cole_Thomas_The_Consummation_The_Course_of_the_Empire_1836.jpg",
+      },
+      {
+        title: "View on the Catskill",
+        detail: "Thomas Cole",
+        src: "https://upload.wikimedia.org/wikipedia/commons/b/b1/Cole_Thomas_View_on_the_Catskill_Early_Autumn_1837.jpg",
+      },
+      {
+        title: "Among the Sierra Nevada",
+        detail: "Albert Bierstadt",
+        src: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Albert_Bierstadt_-_Among_the_Sierra_Nevada%2C_California_-_Google_Art_Project.jpg/1920px-Albert_Bierstadt_-_Among_the_Sierra_Nevada%2C_California_-_Google_Art_Project.jpg",
+      },
+      {
+        title: "Kindred Spirits",
+        detail: "Asher Durand",
+        src: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Kindred_Spirits_-_Asher_Brown_Durand.jpg/1920px-Kindred_Spirits_-_Asher_Brown_Durand.jpg",
+      },
+      {
+        title: "Kaaterskill Clove",
+        detail: "Sanford Gifford",
+        src: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Gifford_Sanford_Robinson_A_Gorge_In_The_Mountains.jpg/1920px-Gifford_Sanford_Robinson_A_Gorge_In_The_Mountains.jpg",
+      },
+      {
+        title: "Autumn on the Hudson River",
+        detail: "Jasper Cropsey",
+        src: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Autumn--On_the_Hudson_River-1860-Jasper_Francis_Cropsey.jpg/1920px-Autumn--On_the_Hudson_River-1860-Jasper_Francis_Cropsey.jpg",
       },
     ],
   },
@@ -122,8 +158,8 @@ export function CommunityPreview({
   return (
     <div onMouseEnter={() => { hold.current = true; }} onMouseLeave={() => { hold.current = false; }}>
       <div className="flex items-center gap-3 pt-2">
-        <p className="min-w-0 text-sm text-muted-foreground">Preview · an example of a space you could make</p>
-        <div className="flex shrink-0 items-center" role="tablist" aria-label="Example spaces">
+        <p className="min-w-0 text-sm text-muted-foreground">Preview · an example of a community you could make</p>
+        <div className="flex shrink-0 items-center" role="tablist" aria-label="Example communities">
           {PREVIEWS.map((entry, entryIndex) => (
             <button
               key={entry.name}
@@ -152,9 +188,7 @@ export function CommunityPreview({
               {preview.name}
             </button>
           ) : (
-            <h2 className="font-heading text-xl tracking-tight" aria-live="polite">
-              {preview.name}
-            </h2>
+            <h2 className="font-heading text-xl tracking-tight" aria-live="polite">{preview.name}</h2>
           )}
         </div>
         <div className="gallery-frame">

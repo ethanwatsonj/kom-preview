@@ -72,7 +72,7 @@ function Dome({ strokeWidth = 1.5, ...props }: SVGProps<SVGSVGElement>) {
   );
 }
 
-/** Triangulated browser dome used for My Spaces. No foundation line.
+/** Triangulated browser dome used for My Communities. No foundation line.
  *  Scaled to the 20-unit icon grid and stroked at the community weight (1.75). */
 export function CommunitiesIcon({ strokeWidth = 1.75, ...props }: SVGProps<SVGSVGElement>) {
   const clipId = useId().replace(/:/g, "");

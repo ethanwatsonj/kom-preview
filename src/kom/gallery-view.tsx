@@ -277,14 +277,14 @@ export function GalleryView({
 }
 
 function useGalleryColumns(ref: { current: HTMLElement | null }) {
-  const [columns, setColumns] = useState(2);
+  const [columns, setColumns] = useState(1);
   useLayoutEffect(() => {
     const node = ref.current;
     if (!node) return;
     const apply = () => {
       const width = node.clientWidth;
       if (width < 40) return;
-      setColumns(width >= 1536 ? 5 : width >= 1200 ? 4 : width >= 704 ? 3 : 2);
+      setColumns(width >= 1536 ? 4 : width >= 1200 ? 3 : width >= 1000 ? 2 : 1);
     };
     apply();
     const observer = new ResizeObserver(apply);
@@ -494,13 +494,17 @@ function DropTile({ preview }: { preview: TabDropPreview }) {
   const site = loaded?.site || host(preview.url);
   const label = distinct(loaded?.title || preview.title, site) || preview.title;
   return (
-    <div inert className={cn(shell, "pointer-events-none ring-2 ring-foreground/30")} aria-hidden>
-      {loaded === null ? (
-        <PhotoSlot ratio={DEFAULT_RATIO} pulse />
-      ) : image ? (
-        <FadePhoto src={image} alt="" ratio={DEFAULT_RATIO} />
-      ) : null}
-      {loaded !== null ? <ImageCaption site={site} icon={loaded.icon} title={label} /> : null}
+    <div inert className={cn(shell, "gallery-row pointer-events-none ring-2 ring-foreground/30")} aria-hidden>
+      <div className="flex min-h-24 items-stretch">
+        {loaded === null ? (
+          <span className="w-24 shrink-0 animate-pulse bg-neutral-200 motion-reduce:animate-none" />
+        ) : image ? (
+          <span className="relative w-24 shrink-0 bg-neutral-200">
+            <img src={image} alt="" referrerPolicy="no-referrer" className="absolute inset-0 size-full object-cover" />
+          </span>
+        ) : null}
+        {loaded !== null ? <ImageCaption site={site} icon={loaded.icon} title={label} className="min-w-0 flex-1" /> : null}
+      </div>
     </div>
   );
 }
@@ -690,19 +694,30 @@ function LinkTile({
   const site = preview?.site || host(tile.url);
   const label = distinct(preview?.title || tile.title, site);
   const waiting = frame.kind === "pending" && !tile.image && preview === null;
-  const ratio = frame.kind === "ratio" ? frame.ratio : DEFAULT_RATIO;
   const showPhoto = imageOk && (frame.kind === "ratio" || waiting || Boolean(image));
 
   return (
-    <div className="relative rounded-md" data-tile-url={tile.url}>
-      <div className={cn(shell, "group")}>
+    <div className={cn(shell, "gallery-row group")} data-tile-url={tile.url}>
+      <div className="flex min-h-24 w-full items-stretch">
         {showPhoto ? (
-          <button type="button" className="block w-full cursor-pointer text-left" aria-label={`Open ${label || site}`} onClick={onOpen}>
-            {image ? (
-              <FadePhoto src={image} alt="" ratio={ratio} onError={() => setImageOk(false)} />
-            ) : (
-              <PhotoSlot ratio={ratio} pulse />
+          <button
+            type="button"
+            className={cn(
+              "relative w-24 shrink-0 cursor-pointer bg-neutral-200",
+              waiting && !image && "animate-pulse motion-reduce:animate-none",
             )}
+            aria-label={`Open ${label || site}`}
+            onClick={onOpen}
+          >
+            {image ? (
+              <img
+                src={image}
+                alt=""
+                referrerPolicy="no-referrer"
+                className="absolute inset-0 size-full object-cover"
+                onError={() => setImageOk(false)}
+              />
+            ) : null}
           </button>
         ) : null}
         <ImageCaption
@@ -716,36 +731,33 @@ function LinkTile({
           onOpen={onOpen}
           onOpenCommunity={onOpenCommunity}
           openLabel={showPhoto ? undefined : `Open ${label || site}`}
+          className="min-w-0 flex-1 self-center"
         />
-        {onLike && onSkip ? (
-          <div data-tile-actions className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100">
-            <div className="pointer-events-auto absolute top-2 right-2 flex gap-1">
-              <TileButton
-                label="More like this"
-                pressed={saved}
-                onImage={Boolean(image)}
-                onClick={() => {
-                  if (saved) return;
-                  setSaved(true);
-                  void onLike().catch((error: unknown) => {
-                    setSaved(false);
-                    toast.error(error instanceof Error ? error.message : "Could not save that.");
-                  });
-                }}
-              >
-                {saved ? (
-                  <HeartSolid className={cn("size-3.5", image ? "text-rose-600" : "text-rose-300")} />
-                ) : (
-                  <Heart className="size-3.5" />
-                )}
-              </TileButton>
-              <TileButton label="Skip" onImage={Boolean(image)} onClick={onSkip}>
-                <Xmark className="size-3.5" />
-              </TileButton>
-            </div>
-          </div>
-        ) : null}
       </div>
+      {onLike && onSkip ? (
+        <div data-tile-actions className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100">
+          <div className="pointer-events-auto absolute top-2 right-2 flex gap-1">
+            <TileButton
+              label="More like this"
+              pressed={saved}
+              onImage
+              onClick={() => {
+                if (saved) return;
+                setSaved(true);
+                void onLike().catch((error: unknown) => {
+                  setSaved(false);
+                  toast.error(error instanceof Error ? error.message : "Could not save that.");
+                });
+              }}
+            >
+              {saved ? <HeartSolid className="size-3.5 text-rose-600" /> : <Heart className="size-3.5" />}
+            </TileButton>
+            <TileButton label="Skip" onImage onClick={onSkip}>
+              <Xmark className="size-3.5" />
+            </TileButton>
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }
@@ -761,6 +773,7 @@ function ImageCaption({
   onOpen,
   onOpenCommunity,
   openLabel,
+  className,
 }: {
   community?: string;
   site?: string;
@@ -772,6 +785,7 @@ function ImageCaption({
   onOpen?: () => void;
   onOpenCommunity?: () => void;
   openLabel?: string;
+  className?: string;
 }) {
   const when = date ? shortDate(date) : "";
   const [iconOk, setIconOk] = useState(true);
@@ -811,7 +825,7 @@ function ImageCaption({
     </>
   );
   return (
-    <span className="block px-3 py-2.5">
+    <span className={cn("block px-3 py-2.5", className)}>
       {community ? (
         onOpenCommunity ? (
           <button

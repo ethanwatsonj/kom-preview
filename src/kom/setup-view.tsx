@@ -106,7 +106,7 @@ export function SetupView({
       if (refreshed.errors[0]) toast.error(refreshed.errors[0]);
       await onCreated(community.id);
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Could not create the space.");
+      toast.error(error instanceof Error ? error.message : "Could not create the community.");
     } finally {
       setBusy(false);
     }
@@ -132,14 +132,14 @@ export function SetupView({
               value={name}
               onClick={fillGuidedName}
               onChange={(event) => setName(event.target.value)}
-              placeholder="New space"
+              placeholder="New community"
               className="h-auto border-transparent bg-transparent px-0 py-0 font-heading text-2xl tracking-tight text-neutral-1000 shadow-none placeholder:text-neutral-600 focus-visible:border-transparent focus-visible:ring-0 md:text-2xl dark:bg-transparent"
             />
           </h1>
         </div>
         <FieldGroup>
           <Field>
-            <FieldLabel htmlFor="community-profile">Space profile</FieldLabel>
+            <FieldLabel htmlFor="community-profile">Community profile</FieldLabel>
             <div data-highlight-bounds className="rounded-lg">
               <Textarea id="community-profile" value={profile} onClick={fillGuidedProfile} onChange={(event) => setProfile(event.target.value)} rows={5} placeholder="What this page should look for on the internet." />
             </div>
@@ -149,7 +149,7 @@ export function SetupView({
         <div className="flex gap-2">
           <Button className="bg-neutral-700 text-background hover:bg-neutral-800" disabled={busy || !ready} onClick={() => void create()}>
             {busy ? <Spinner data-icon="inline-start" /> : null}
-            Create and look
+            Form Community
           </Button>
           <Button variant="ghost" onClick={onCancel}>Cancel</Button>
         </div>

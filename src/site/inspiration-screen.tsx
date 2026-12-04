@@ -310,25 +310,40 @@ function InspirationBoard({ children, label, columns: fixedColumns }: { children
 }
 
 function BoardTile({ card, caption }: { card: (typeof CARDS)[number]; caption: boolean }) {
+  const [iconOk, setIconOk] = useState(true);
+  const favicon = siteFavicon(card.site);
   return (
     <figure className="overflow-hidden rounded-md bg-card ring-1 ring-foreground/10">
       <img src={card.src} alt={card.alt} referrerPolicy="no-referrer" className="block h-auto w-full" />
       {caption ? (
-        <figcaption className="px-3 py-2.5">
+        <figcaption className="block px-3 py-2.5">
+          <span className="mb-1 block truncate text-xs text-muted-foreground">{card.community}</span>
           <span className="flex items-start gap-2">
             <span className="line-clamp-2 min-w-0 flex-1 text-sm font-medium">{card.label}</span>
             <time className="shrink-0 pt-0.5 text-xs text-muted-foreground">{card.date}</time>
           </span>
           <span className="mt-1 flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
-            <Globe className="size-3.5 shrink-0" />
+            {favicon && iconOk ? (
+              <img
+                src={favicon}
+                alt=""
+                referrerPolicy="no-referrer"
+                className="size-3.5 shrink-0 rounded-sm"
+                onError={() => setIconOk(false)}
+              />
+            ) : (
+              <Globe className="size-3.5 shrink-0" />
+            )}
             <span className="min-w-0 truncate">{card.site}</span>
-            <span className="shrink-0" aria-hidden>
-              ·
-            </span>
-            <span className="min-w-0 truncate">{card.community}</span>
           </span>
         </figcaption>
       ) : null}
     </figure>
   );
+}
+
+function siteFavicon(site: string): string {
+  const host = site.replace(/^https?:\/\//, "").split("/")[0];
+  if (!host) return "";
+  return `https://${host}/favicon.ico`;
 }

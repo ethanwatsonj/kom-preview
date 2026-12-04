@@ -14,7 +14,7 @@ import { MET_OXBOW_URL, OxbowPage } from "./oxbow-page";
 const STEPS = [
   {
     id: "create",
-    title: "Create a space and watch it flourish.",
+    title: "Create a community and watch it flourish.",
   },
   {
     id: "search",
@@ -496,7 +496,7 @@ function findTarget(root: HTMLElement, step: StepId, phase: TailorPhase): HTMLEl
     if (name && !name.value.trim()) return highlightBox(name);
     const profile = root.querySelector<HTMLTextAreaElement>("#community-profile");
     if (profile && !profile.value.trim()) return highlightBox(profile);
-    const create = [...root.querySelectorAll("button")].find((button) => button.textContent?.includes("Create and look"));
+    const create = [...root.querySelectorAll("button")].find((button) => button.textContent?.includes("Form Community"));
     if (create) return create;
     return root.querySelector<HTMLElement>("[data-preview-name]");
   }

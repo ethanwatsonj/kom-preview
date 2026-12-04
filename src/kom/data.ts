@@ -124,11 +124,11 @@ export function portfolioFeed(community: Community, liked: ReadonlySet<string> =
 
 export const portfolioItems = portfolioFeed(portfolioCommunity);
 
-export const LANDSCAPE_ID = "forgotten-landscape-artworks";
-export const LANDSCAPE_NAME = "Forgotten Landscape Artworks";
+export const LANDSCAPE_ID = "hudson-river-school";
+export const LANDSCAPE_NAME = "Hudson River School";
 
 export const landscapeProfile =
-  "Paintings and studies of landscape, especially work that has slipped out of view. The Hudson River School, and the pictures around it.";
+  "Paintings and studies of landscape, especially the Hudson River School and the pictures around it.";
 
 export const landscapeCommunity: Community = {
   id: LANDSCAPE_ID,

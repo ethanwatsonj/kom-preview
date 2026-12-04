@@ -86,7 +86,7 @@ export function Page() {
           {/* Light gallery — hidden. Remove `hidden` and the dark frame below to bring it back. */}
           <div className="pointer-events-none hidden h-full" aria-hidden>
             <InspirationScreen
-              label="My Spaces"
+              label="My Communities"
               cards={LANDSCAPE_BOARD}
               communities={[landscapeCommunity]}
               columns={3}
@@ -123,7 +123,7 @@ export function Page() {
       </section>
 
       <section id="prototype" className="scroll-mt-8">
-        <div>
+        <div className="px-4 sm:px-6">
           <div className="site-copy">
           <h2 className="font-heading text-[32px] tracking-tight text-neutral-100">Introducing Kom</h2>
           <p className="mt-3 text-pretty text-[1.125rem] leading-[1.6] text-neutral-500">
